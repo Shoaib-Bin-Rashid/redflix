@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'KholaPorda', template: '%s | KholaPorda' },
+  title: { default: 'Redflix', template: '%s | Redflix' },
   description: 'Open films that fit into your data pack.',
   icons: { icon: '/icon.svg' },
 };

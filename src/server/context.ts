@@ -9,7 +9,7 @@ import { getDeps } from './deps.ts';
 
 export { getDeps } from './deps.ts';
 export const isDemo = () => process.env.DEMO_MODE === '1';
-export const SESSION_COOKIE = 'kholaporda_session';
+export const SESSION_COOKIE = 'redflix_session';
 export const cookieOptions = { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/' } as const;
 
 export const currentAccount = cache(async (): Promise<Account | null> => {
@@ -20,7 +20,7 @@ export const hasProfile = (account: Account | null): account is Viewer => Boolea
 
 /** Only a path inside this app. "//evil.example" and "/\evil.example" would leave it. */
 export const safePath = (path: string | null | undefined): string => (path && /^\/[a-z][\w\-/?=&.]*$/.test(path) ? path : '/browse');
-const here = async () => { const path = safePath((await headers()).get('x-kholaporda-path')); return path === '/browse' ? '' : `?next=${encodeURIComponent(path)}`; }; // set in proxy.ts
+const here = async () => { const path = safePath((await headers()).get('x-redflix-path')); return path === '/browse' ? '' : `?next=${encodeURIComponent(path)}`; }; // set in proxy.ts
 
 export async function requireAccount(): Promise<Account> {
   return (await currentAccount()) ?? redirect(`/login${await here()}`);

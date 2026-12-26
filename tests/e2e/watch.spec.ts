@@ -164,7 +164,7 @@ test('a host who reloads goes on at the same place, and a closed room gives the 
   await host.getByRole('button', { name: 'Play', exact: true }).click();
   await plays(host, 30);
   expect(await position(guest)).toBeGreaterThan(29);
-  const db = new pg.Client('postgres://kholaporda@127.0.0.1:54352/postgres');
+  const db = new pg.Client('postgres://redflix@127.0.0.1:54352/postgres');
   await db.connect();
   await db.query('DELETE FROM rooms WHERE code = $1', [code]);
   await db.end();
@@ -181,7 +181,7 @@ test('leaving during the start plays nothing, and a slow start keeps the old pos
   page.on('request', (r) => { if (r.url().includes('/api/playback/') && r.method() === 'GET') parts += 1; });
   await page.route('**/api/playback', async (route) => { await new Promise((done) => setTimeout(done, 1500)); await route.continue(); });
   await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await page.getByRole('link', { name: 'KholaPorda' }).click();
+  await page.getByRole('link', { name: 'Redflix' }).click();
   await expect(page).toHaveURL(/browse/);
   await page.waitForTimeout(2500);
   expect(parts).toBe(0);
@@ -205,7 +205,7 @@ test('an admin adds a film, uploads it, and publishes it', async ({ browser }, i
   await expect(page).toHaveURL(/\/browse/); // not an admin yet
   await page.goto('/account');
   const email = await page.getByText(/^editor-\d+@example\.org$/).innerText();
-  spawnSync(process.execPath, ['scripts/make-admin.ts', email], { env: { ...process.env, DATABASE_URL: 'postgres://kholaporda@127.0.0.1:54352/postgres', MEDIA_DIR: '.local-test-media' } });
+  spawnSync(process.execPath, ['scripts/make-admin.ts', email], { env: { ...process.env, DATABASE_URL: 'postgres://redflix@127.0.0.1:54352/postgres', MEDIA_DIR: '.local-test-media' } });
   await page.goto('/studio');
   await page.getByText('Add a film', { exact: true }).click();
   for (const [label, value] of [['Title', 'My Short'], ['Year', '2026'], ['Who made it', 'Editor'], ['Genre', 'Test'], ['Page that shows the licence', 'https://example.org/licence'], ['Description', 'Nine seconds.']] as const) await page.getByLabel(label, { exact: true }).fill(value);

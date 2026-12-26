@@ -16,7 +16,7 @@ import { encode, probe } from '../../src/core/video.ts';
 let deps: Deps;
 let clock = new Date('2027-01-10T06:00:00Z'); // noon in Dhaka
 const wait = (seconds: number) => { clock = new Date(clock.getTime() + seconds * 1000); };
-const folder = mkdtempSync(join(tmpdir(), 'kholaporda-media-'));
+const folder = mkdtempSync(join(tmpdir(), 'redflix-media-'));
 const clip = join(folder, 'clip.mkv');
 const ffmpeg = (...args: string[]) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...args]); if (r.status !== 0) throw new Error(r.stderr.toString()); };
 const PASSWORD = 'mango-river-42';
@@ -129,7 +129,7 @@ describe('playback', () => {
     const adult = await f.viewer();
     const { id: play } = await start(adult, id);
     const stranger = await (await person()).viewer();
-    for (const work of [playback.masterPlaylist(deps, stranger, play), playback.openSegment(deps, stranger, play, 240, 0), playback.reportPosition(deps, stranger, play, 5)]) await expect(work).rejects.toMatchObject({ code: 'not_found' });
+    for (const work of [() => playback.masterPlaylist(deps, stranger, play), () => playback.openSegment(deps, stranger, play, 240, 0), () => playback.reportPosition(deps, stranger, play, 5)]) await expect(work()).rejects.toMatchObject({ code: 'not_found' });
     await playback.endPlayback(deps, stranger, play);
     await expect(playback.masterPlaylist(deps, adult, play)).resolves.toContain('480.m3u8');
     await f.to('Rafi');
@@ -246,8 +246,8 @@ describe('studio and encoder', () => {
   it('only an admin in an adult profile manages films', async () => {
     const v = await (await person()).read();
     const id = await ready();
-    for (const work of [films.addFilm(deps, v, film()), films.listAll(deps, v), films.canUpload(deps, v, id), films.setPublished(deps, v, id, false), films.removeFilm(deps, v, id),
-      films.addScene(deps, v, id, { kind: 'intro', starts: 0, ends: 5 }), films.removeScene(deps, v, id), films.setCaptions(deps, v, id, 'en', 'English', 'WEBVTT\n\n00:01.000 --> 00:02.000\nHi')]) await expect(work).rejects.toMatchObject({ code: 'forbidden' });
+    for (const work of [() => films.addFilm(deps, v, film()), () => films.listAll(deps, v), () => films.canUpload(deps, v, id), () => films.setPublished(deps, v, id, false), () => films.removeFilm(deps, v, id),
+      () => films.addScene(deps, v, id, { kind: 'intro', starts: 0, ends: 5 }), () => films.removeScene(deps, v, id), () => films.setCaptions(deps, v, id, 'en', 'English', 'WEBVTT\n\n00:01.000 --> 00:02.000\nHi')]) await expect(work()).rejects.toMatchObject({ code: 'forbidden' });
   });
   it('the database refuses a film without a known licence or source', async () => {
     const admin = await (await person(true)).read();

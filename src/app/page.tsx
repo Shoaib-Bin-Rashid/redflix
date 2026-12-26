@@ -21,7 +21,7 @@ export default async function Landing() {
       <section className="grid items-center gap-10 lg:grid-cols-[3fr_2fr]">
         <div className="grid gap-6">
           <h1 className="text-5xl font-bold tracking-tight md:text-7xl">Films that fit your data pack.</h1>
-          <p className="max-w-xl text-lg text-dim">Tell KholaPorda you have 40 MB left, and it plays the best picture that fits, to the last scene.</p>
+          <p className="max-w-xl text-lg text-dim">Tell Redflix you have 40 MB left, and it plays the best picture that fits, to the last scene.</p>
           <div className="flex flex-wrap gap-3"><Link href="/register" className="btn-main">Create an account</Link></div>
         </div>
         {isDemo() && (
@@ -35,7 +35,7 @@ export default async function Landing() {
       </section>
       {posters.length > 0 && <ul className="grid gap-4 sm:grid-cols-3">{posters.map((p) => <li key={p.id} className="grid gap-2"><img src={`/art/${p.id}/poster.jpg`} alt="" className="aspect-video w-full rounded-2xl object-cover" /><span className="text-sm text-dim">{p.title}</span></li>)}</ul>}
       <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">{FEATURES.map(([title, text]) => <li key={title} className="border-t border-line pt-4"><h2 className="text-lg font-semibold">{title}</h2><p className="mt-1 text-dim">{text}</p></li>)}</ul>
-      <p className="text-sm text-dim">KholaPorda means &quot;open screen&quot;. This is a portfolio project.</p>
+      <p className="text-sm text-dim">This is a portfolio project. It is not connected to Netflix.</p>
     </main>
   );
 }

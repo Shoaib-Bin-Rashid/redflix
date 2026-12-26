@@ -17,7 +17,7 @@ export default async function setup(project: TestProject) {
     project.provide('databaseUrl', external);
     return;
   }
-  const folder = mkdtempSync(join(tmpdir(), 'kholaporda-test-'));
+  const folder = mkdtempSync(join(tmpdir(), 'redflix-test-'));
   const server = await startPostgres(folder, 54351);
   await migrate(server.url);
   project.provide('databaseUrl', server.url);

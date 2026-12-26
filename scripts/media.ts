@@ -25,7 +25,7 @@ async function fetchFilm(film: DemoFilm, folder: string): Promise<string> {
     return path;
   }
   for (let attempt = 1; ; attempt += 1) {
-    const answer = await fetch(film.file, { headers: { 'User-Agent': 'kholaporda-demo/1.0 (open film demo)' } });
+    const answer = await fetch(film.file, { headers: { 'User-Agent': 'redflix-demo/1.0 (open film demo)' } });
     if (answer.ok && answer.body) { await pipeline(Readable.fromWeb(answer.body as import('node:stream/web').ReadableStream), createWriteStream(`${path}.part`)); break; }
     if (attempt === 5) throw new Error(`${film.title}: the download failed with ${answer.status}`);
     await new Promise((done) => setTimeout(done, attempt * 10_000));

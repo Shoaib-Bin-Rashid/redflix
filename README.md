@@ -1,12 +1,12 @@
-# KholaPorda
+# Redflix
 
 A streaming app that fits a film into your data pack. Say "at most 50 MB", and the server picks the picture size of every few seconds so that the film plays to the last scene and never sends more.
 
-It also has family profiles with limits that hold on the server, watching together, and a studio that turns an uploaded file into a stream. *Khola porda* means "open screen".
+It also has family profiles with limits that hold on the server, watching together, and a studio that turns an uploaded file into a stream.
 
 Built with Next.js, TypeScript, PostgreSQL and FFmpeg.
 
-> Portfolio project. The films are real and may be shown freely. Their licences are [listed below](#films-and-licences).
+> Portfolio project, not connected to Netflix. The films are real and may be shown freely. Their licences are [listed below](#films-and-licences).
 
 ![Spring in the player, with a preview over the seek bar and the data used below](docs/images/player.png)
 
