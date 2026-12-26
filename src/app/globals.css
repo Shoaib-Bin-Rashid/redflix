@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+}
+
+:root {
+  color-scheme: dark;
+  --page: #12100d; --card: #1d1a16; --soft: #2a2620; --line: #3a342b;
+  --ink: #f6f1e7; --dim: #b8ad9b; --brand: #f5b83d; --on-brand: #2a1c00; --brand-soft: #3a2c0f;
+  --warn: #f5b83d; --warn-soft: #3a2c0f; --bad: #ff9c8a; --bad-soft: #3d1a14; --good: #7fd6a8; --good-soft: #143326;
+}
+
+@layer base {
+  body { background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  h1, h2 { text-wrap: balance; }
+  button, a, summary { touch-action: manipulation; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+}
+
+@utility title { @apply text-3xl font-bold tracking-tight; }
+@utility card { @apply rounded-2xl bg-card border border-line p-4 shadow-xs; }
+@utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 font-semibold transition active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 disabled:opacity-60; }
+@utility btn-main { @apply btn bg-brand text-on-brand; }
+@utility btn-soft { @apply btn bg-soft text-ink; }
+@utility btn-bad { @apply btn bg-bad-soft text-bad; }
+@utility input { @apply min-h-12 w-full rounded-xl border border-line bg-page px-4 text-base; }
+@utility chip { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
